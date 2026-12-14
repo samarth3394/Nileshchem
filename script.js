@@ -155,9 +155,31 @@ document.addEventListener('DOMContentLoaded', () => {
     'Industrial Solvents': {
       desc: 'Explore our industrial solvents portfolio. Grades, CAS numbers, specifications, packaging and availability are confirmed against each enquiry.',
       items: [
-        'Acetone, Methanol, IPA, Ethyl Acetate',
-        'Toluene, DMF, Methylene Dichloride (MDC) and Hexane',
-        'Bulk quantity & drum/tanker supply coordination'
+        'Acetic Acid',
+        'Acetone',
+        'Acetonitrile (ACN)',
+        'Butyl Acetate',
+        'Cyclohexane',
+        'Ethyl Acetate',
+        'Isopropyl Alcohol (IPA)',
+        'Methylene Dichloride',
+        'Toluene',
+        'Methanol',
+        'Hexane',
+        'Ortho-Xylene',
+        'HMDS',
+        'Mix Xylene',
+        'N-Butanol',
+        'N Heptane',
+        'Isopropyl Acetate',
+        'DMF',
+        'EDC',
+        'Mix Solvent',
+        'MTO',
+        'PU Thinner',
+        'NC Thinner',
+        'Pint Pass Thinner',
+        'Epoxy Thinner'
       ]
     },
     'Specialty Chemicals': {
@@ -195,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
       openModal(`
         <h2 class="modal-title" id="modal-title">${name}</h2>
         <p class="modal-desc">${info.desc}</p>
-        <ul class="modal-list">
+        <ul class="modal-list ${info.items.length > 6 ? 'modal-list-2col' : ''}">
           ${info.items.map((item) => `<li>${item}</li>`).join('')}
         </ul>
         <button type="button" class="btn btn-primary" id="modal-enquire-product" style="width:100%;">
