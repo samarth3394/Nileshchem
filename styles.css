@@ -940,7 +940,10 @@ a.contact-value:hover {
     display: none;
   }
   .section-pad {
-    padding: 52px 0;
+    padding: 40px 0;
+  }
+  .mb-lg {
+    margin-bottom: 24px;
   }
   .hero-bg {
     aspect-ratio: 16 / 10;
@@ -958,7 +961,25 @@ a.contact-value:hover {
     gap: 10px;
   }
   .flat-grid-4,
-  .flat-grid-3,
+  .flat-grid-3 {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .flat-grid-4::-webkit-scrollbar,
+  .flat-grid-3::-webkit-scrollbar {
+    display: none;
+  }
+  .flat-grid-4 .flat-card,
+  .flat-grid-3 .flat-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 22px 18px;
+  }
   .doc-list,
   .form-row-2 {
     grid-template-columns: 1fr;
