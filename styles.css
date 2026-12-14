@@ -883,23 +883,24 @@ a.contact-value:hover {
     display: flex;
   }
   .hero-section {
-    min-height: 460px;
+    flex-direction: column;
+    min-height: auto;
+  }
+  .hero-bg {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto;
   }
   .hero-slides {
     left: 0;
   }
   .hero-overlay {
-    display: block;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(255, 255, 255, 0.86) 55%,
-      rgba(255, 255, 255, 0.42) 100%
-    );
+    display: none;
   }
   .hero-container {
-    padding-top: 44px;
-    padding-bottom: 44px;
+    padding-top: 28px;
+    padding-bottom: 40px;
   }
   .footer-grid {
     grid-template-columns: 1fr;
@@ -933,8 +934,9 @@ a.contact-value:hover {
   .section-pad {
     padding: 52px 0;
   }
-  .hero-section {
-    min-height: 440px;
+  .hero-bg {
+    aspect-ratio: 16 / 10;
+    height: auto;
   }
   .hero-cta-group {
     flex-direction: column;
