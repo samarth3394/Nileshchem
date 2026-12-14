@@ -405,6 +405,87 @@ a {
   color: var(--text-muted);
 }
 
+.founder-section {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.founder-photo-wrap {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-soft);
+  overflow: hidden;
+  aspect-ratio: 4 / 4.6;
+}
+
+.founder-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.founder-org {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--red);
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.founder-bio {
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-body);
+  margin-bottom: 22px;
+}
+
+.founder-edu {
+  border-top: 1px solid var(--border-light);
+  padding-top: 16px;
+}
+
+.founder-edu-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.founder-edu-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.founder-edu-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.founder-edu-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--red);
+}
+
 .flat-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -883,9 +964,13 @@ a.contact-value:hover {
     grid-template-columns: repeat(3, 1fr);
   }
   .editorial-grid,
-  .contact-grid {
+  .contact-grid,
+  .founder-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .founder-photo-wrap {
+    max-width: 280px;
   }
 }
 
