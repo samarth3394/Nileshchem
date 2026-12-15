@@ -187,7 +187,7 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .nav-link {
@@ -196,6 +196,7 @@ a {
   font-weight: 500;
   color: var(--text-dark);
   padding: 6px 0;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -977,6 +978,15 @@ a.contact-value:hover {
   }
 }
 
+@media (max-width: 1160px) {
+  .main-nav {
+    gap: 14px;
+  }
+  .nav-link {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 1080px) {
   .flat-grid-4 {
     grid-template-columns: repeat(2, 1fr);
@@ -998,7 +1008,7 @@ a.contact-value:hover {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1020px) {
   .main-nav {
     display: none;
     position: absolute;
