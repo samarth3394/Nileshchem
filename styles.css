@@ -174,13 +174,25 @@ a {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: 0.03em;
-  color: var(--navy);
+  color: #082B54;
+}
+
+.brand-nilesh {
+  color: #082B54;
+}
+
+.brand-chemxpert {
+  color: #0099A8;
+}
+
+.brand-chemxpert-footer {
+  color: #22C3D4;
 }
 
 .brand-tagline {
   font-size: 10px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: #007B8A;
   margin-top: 2px;
 }
 

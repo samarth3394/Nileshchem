@@ -262,6 +262,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const sellBtn = document.getElementById('open-sell-modal');
+  if (sellBtn) {
+    sellBtn.addEventListener('click', () => {
+      openModal(`
+        <h2 class="modal-title" id="modal-title">Sell Chemical / Spent Solvents</h2>
+        <p class="modal-desc">Share details of the fresh, surplus, mixed, or spent solvents you want to sell. Our team will review and get back with pricing and pickup details.</p>
+        <form id="sell-form">
+          <div class="form-group">
+            <label for="s-name">Your name / Company name *</label>
+            <input type="text" id="s-name" required placeholder="Full name / Company name" />
+          </div>
+          <div class="form-group">
+            <label for="s-phone">Mobile / WhatsApp number *</label>
+            <input type="tel" id="s-phone" required placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="s-type">Solvent / Spent Type *</label>
+            <input type="text" id="s-type" required placeholder="e.g., Spent Acetone, Mix Solvent, Surplus IPA" />
+          </div>
+          <div class="form-group">
+            <label for="s-qty">Approximate Quantity &amp; Packaging *</label>
+            <input type="text" id="s-qty" required placeholder="e.g., 20 Drums / 5 MT / Tanker" />
+          </div>
+          <div class="form-group">
+            <label for="s-location">Plant / Pickup Location *</label>
+            <input type="text" id="s-location" required placeholder="City / MIDC / State" />
+          </div>
+          <div class="form-group">
+            <label for="s-notes">Additional Details (Purity / Moisture / Notes)</label>
+            <textarea id="s-notes" rows="2" placeholder="Optional sample availability or composition notes"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Send Sell Offer on WhatsApp &#8599;
+          </button>
+        </form>
+      `);
+
+      document.getElementById('sell-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('s-name').value.trim();
+        const phone = document.getElementById('s-phone').value.trim();
+        const type = document.getElementById('s-type').value.trim();
+        const qty = document.getElementById('s-qty').value.trim();
+        const loc = document.getElementById('s-location').value.trim();
+        const notes = document.getElementById('s-notes').value.trim();
+
+        const lines = [
+          'Hello Nilesh ChemXpert Trading Company,',
+          '',
+          '*Sell Chemical / Spent Solvent Offer*',
+          `*Name / Company:* ${name}`,
+          `*Mobile:* ${phone}`,
+          `*Solvent / Spent Type:* ${type}`,
+          `*Quantity & Packaging:* ${qty}`,
+          `*Pickup Location:* ${loc}`,
+          notes ? `*Additional Notes:* ${notes}` : null
+        ].filter(Boolean);
+
+        window.open(`https://wa.me/919762143726?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+        closeModal();
+      });
+    });
+  }
+
   const pageEnquiryForm = document.getElementById('page-enquiry-form');
   if (pageEnquiryForm) {
     pageEnquiryForm.addEventListener('submit', (e) => {
